@@ -7,9 +7,13 @@
 
     <title>Server Backup Manager | Respaldos seguros</title>
 
-    <meta name="description" content="Server Backup Manager: herramienta de escritorio para respaldar y restaurar variables de entorno y Secret Files de tus cuentas Render mediante backups cifrados.">
+    <meta name="description" content="Server Backup Manager permite respaldar y restaurar variables de entorno y archivos de configuración de Render y Vercel mediante copias de seguridad cifradas.">
 
     <meta name="theme-color" content="#0b1220">
+    <meta property="og:title" content="Server Backup Manager">
+    <meta property="og:description" content="Protegé y recuperá tus configuraciones de Render y Vercel con backups cifrados.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://serverbackupmanager.dev.ar/">
 
     <style>
         :root {
@@ -22,7 +26,7 @@
             --green: #34d399;
             --text: #e5edf7;
             --muted: #94a8c0;
-            --border: rgba(148, 168, 192, .15);
+            --border: rgba(148,168,192,.15);
             --radius: 16px;
         }
 
@@ -60,7 +64,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(11, 18, 32, .94);
+            background: rgba(11,18,32,.95);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
@@ -87,7 +91,7 @@
             height: 39px;
             display: grid;
             place-items: center;
-            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            background: linear-gradient(135deg,#0ea5e9,#2563eb);
             border-radius: 11px;
             font-size: 21px;
         }
@@ -99,7 +103,7 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 27px;
+            gap: 25px;
         }
 
         nav a {
@@ -141,8 +145,8 @@
             overflow: hidden;
             padding: 105px 0 100px;
             background:
-                radial-gradient(ellipse at 80% 25%, rgba(14,165,233,.15), transparent 42%),
-                radial-gradient(ellipse at 10% 90%, rgba(37,99,235,.12), transparent 40%);
+                radial-gradient(ellipse at 80% 25%,rgba(14,165,233,.15),transparent 42%),
+                radial-gradient(ellipse at 10% 90%,rgba(37,99,235,.12),transparent 40%);
         }
 
         .hero-content {
@@ -174,7 +178,7 @@
         }
 
         h1 {
-            font-size: clamp(38px, 5vw, 59px);
+            font-size: clamp(38px,5vw,59px);
             line-height: 1.12;
             letter-spacing: -2px;
             margin-bottom: 22px;
@@ -239,7 +243,7 @@
             width: 100%;
             max-width: 365px;
             padding: 28px;
-            background: linear-gradient(145deg, #172b43, #0d192b);
+            background: linear-gradient(145deg,#172b43,#0d192b);
             border: 1px solid rgba(56,189,248,.2);
             border-radius: 23px;
             box-shadow: 0 25px 80px rgba(0,0,0,.3);
@@ -306,7 +310,7 @@
 
         .section-header {
             text-align: center;
-            max-width: 670px;
+            max-width: 690px;
             margin: 0 auto 48px;
         }
 
@@ -319,7 +323,7 @@
         }
 
         .section-header h2 {
-            font-size: clamp(27px, 4vw, 37px);
+            font-size: clamp(27px,4vw,37px);
             letter-spacing: -.8px;
             margin: 12px 0;
         }
@@ -329,15 +333,54 @@
             font-size: 15px;
         }
 
+        /* PROVIDERS */
+
+        .providers {
+            background: var(--bg-soft);
+            padding: 35px 0;
+        }
+
+        .providers-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .providers-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-right: 10px;
+        }
+
+        .provider-pill {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .provider-pill span {
+            color: var(--green);
+            font-size: 11px;
+        }
+
         /* FEATURES */
 
         .features {
             background: var(--bg-soft);
+            padding-top: 75px;
         }
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3,1fr);
             gap: 20px;
         }
 
@@ -380,12 +423,11 @@
 
         .steps-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4,1fr);
             gap: 20px;
         }
 
         .step {
-            position: relative;
             padding: 24px 20px;
             border-left: 2px solid rgba(56,189,248,.35);
         }
@@ -395,10 +437,10 @@
             height: 35px;
             display: grid;
             place-items: center;
-            background: rgba(56,189,248,.14);
+            background: rgba(56,189,248,.13);
             color: var(--primary);
+            border-radius: 9px;
             font-weight: 800;
-            border-radius: 10px;
             margin-bottom: 17px;
         }
 
@@ -421,39 +463,38 @@
         .security-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            gap: 65px;
             align-items: center;
         }
 
         .security-content h2 {
-            font-size: 32px;
+            font-size: clamp(27px,4vw,36px);
             line-height: 1.25;
-            margin: 13px 0 20px;
+            margin: 13px 0 18px;
         }
 
         .security-content p {
             color: var(--muted);
-            font-size: 15px;
-            margin-bottom: 18px;
+            font-size: 14px;
         }
 
         .security-list {
             display: grid;
-            gap: 15px;
+            gap: 13px;
         }
 
         .security-item {
             display: flex;
-            gap: 13px;
-            padding: 16px;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 17px;
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
         }
 
-        .check {
-            color: var(--green);
-            font-size: 19px;
+        .security-item > span {
+            font-size: 21px;
         }
 
         .security-item strong {
@@ -470,7 +511,7 @@
 
         .download-section {
             background:
-                radial-gradient(ellipse at center, rgba(14,165,233,.12), transparent 65%);
+                radial-gradient(ellipse at center,rgba(14,165,233,.12),transparent 65%);
         }
 
         .download-card {
@@ -478,7 +519,7 @@
             margin: auto;
             padding: 45px;
             text-align: center;
-            background: linear-gradient(145deg, #172c46, #101d31);
+            background: linear-gradient(145deg,#172c46,#101d31);
             border: 1px solid rgba(56,189,248,.27);
             border-radius: 22px;
         }
@@ -490,7 +531,7 @@
 
         .download-card h2 {
             font-size: 30px;
-            margin-bottom: 12px;
+            margin: 12px 0;
         }
 
         .download-card > p {
@@ -526,8 +567,6 @@
             margin-top: 18px;
         }
 
-        /* REQUIREMENTS */
-
         .requirements {
             margin-top: 30px;
             text-align: left;
@@ -547,6 +586,10 @@
             font-size: 13px;
         }
 
+        .requirements li {
+            margin: 5px 0;
+        }
+
         /* CHANGELOG */
 
         .changelog {
@@ -554,104 +597,86 @@
         }
 
         .timeline {
-            max-width: 760px;
+            max-width: 790px;
             margin: auto;
-            position: relative;
-        }
-
-        .timeline::before {
-            content: "";
-            position: absolute;
-            left: 9px;
-            top: 8px;
-            bottom: 8px;
-            width: 2px;
-            background: rgba(56,189,248,.2);
         }
 
         .release {
             position: relative;
-            padding-left: 39px;
-            margin-bottom: 35px;
+            padding: 25px 28px;
+            margin-bottom: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
         }
 
-        .release::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            top: 7px;
-            width: 16px;
-            height: 16px;
-            background: var(--primary);
-            border: 4px solid var(--bg-soft);
-            border-radius: 50%;
-            box-shadow: 0 0 0 2px rgba(56,189,248,.25);
+        .release.current {
+            border-color: rgba(56,189,248,.45);
         }
 
         .release-date {
-            color: var(--primary);
+            color: var(--muted);
             font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .release h3 {
-            font-size: 21px;
-            margin: 5px 0 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 19px;
+            margin: 8px 0 15px;
+        }
+
+        .version-badge {
+            padding: 4px 10px;
+            color: var(--green);
+            background: rgba(52,211,153,.1);
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
         }
 
         .release ul {
             padding-left: 19px;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        .version-badge {
-            display: inline-block;
-            margin-left: 8px;
-            padding: 3px 9px;
-            background: rgba(52,211,153,.12);
-            color: var(--green);
-            border-radius: 6px;
-            font-size: 11px;
-            vertical-align: middle;
+        .release li {
+            margin: 7px 0;
         }
 
         .future {
             padding: 25px;
+            text-align: center;
             border: 1px dashed rgba(56,189,248,.3);
-            border-radius: 13px;
-            background: rgba(56,189,248,.035);
+            border-radius: 14px;
         }
 
         .future h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
+            color: var(--primary);
+            margin-bottom: 8px;
         }
 
         .future p {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
         }
 
         /* LIMITATIONS */
 
-        .limitations {
-            padding: 55px 0;
-        }
-
         .limitations-box {
-            padding: 25px;
-            border: 1px solid rgba(251,191,36,.25);
-            background: rgba(251,191,36,.045);
-            border-radius: 13px;
+            padding: 27px;
+            background: rgba(245,158,11,.06);
+            border: 1px solid rgba(245,158,11,.22);
+            border-radius: 14px;
         }
 
         .limitations-box h3 {
-            color: #fbbf24;
-            font-size: 16px;
-            margin-bottom: 10px;
+            font-size: 17px;
+            margin-bottom: 12px;
         }
 
         .limitations-box p {
@@ -662,22 +687,21 @@
         /* FOOTER */
 
         footer {
+            padding: 36px 0;
             border-top: 1px solid var(--border);
-            padding: 32px 0;
             background: #080e19;
         }
 
         .footer-content {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 25px;
         }
 
         .footer-brand {
+            font-size: 17px;
             font-weight: 750;
-            font-size: 16px;
         }
 
         .footer-brand span {
@@ -698,6 +722,7 @@
         .footer-links a {
             color: var(--muted);
             font-size: 13px;
+            transition: .2s;
         }
 
         .footer-links a:hover {
@@ -717,23 +742,19 @@
             }
 
             .hero-visual {
-                margin-top: 15px;
+                margin-top: 10px;
             }
 
             .feature-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2,1fr);
             }
 
             .steps-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2,1fr);
             }
         }
 
         @media (max-width: 650px) {
-            .navbar {
-                min-height: 65px;
-            }
-
             .menu-toggle {
                 display: block;
             }
@@ -741,15 +762,15 @@
             nav {
                 display: none;
                 position: absolute;
-                top: 65px;
+                top: 72px;
                 left: 0;
                 right: 0;
                 padding: 20px 5%;
-                background: #101b2e;
+                background: #0b1220;
                 border-bottom: 1px solid var(--border);
                 flex-direction: column;
                 align-items: stretch;
-                gap: 16px;
+                gap: 17px;
             }
 
             nav.active {
@@ -762,6 +783,10 @@
 
             .nav-download {
                 text-align: center;
+            }
+
+            .brand {
+                font-size: 16px;
             }
 
             .feature-grid,
@@ -797,6 +822,10 @@
             .footer-links {
                 justify-content: center;
             }
+
+            .providers-content {
+                gap: 12px;
+            }
         }
     </style>
 </head>
@@ -811,15 +840,18 @@
             <span>Server <span>Backup Manager</span></span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Abrir menú"
+            aria-expanded="false">
             ☰
         </button>
 
         <nav id="navigation">
-            <a href="#inicio">Inicio</a>
-            <a href="#caracteristicas">Características</a>
+            <a href="#caracteristicas">Funcionalidades</a>
+            <a href="#funcionamiento">Cómo funciona</a>
             <a href="#seguridad">Seguridad</a>
-            <a href="#descarga">Descarga</a>
             <a href="#actualizaciones">Actualizaciones</a>
             <a href="#descarga" class="nav-download">Descargar</a>
         </nav>
@@ -835,9 +867,10 @@
         <div class="container hero-content">
 
             <div>
+
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    Herramienta de escritorio para Windows
+                    Herramienta portable para Windows
                 </div>
 
                 <h1>
@@ -846,12 +879,14 @@
                 </h1>
 
                 <p class="hero-description">
-                    Respaldá y recuperá las variables de entorno y
-                    Secret Files de tus cuentas Render desde una
+                    Respaldá y recuperá variables de entorno,
+                    archivos de configuración y Secret Files
+                    de tus cuentas Render y Vercel desde una
                     única aplicación. Simple, segura y fácil de usar.
                 </p>
 
                 <div class="hero-buttons">
+
                     <a href="#descarga" class="btn btn-primary">
                         ⬇ Descargar software
                     </a>
@@ -859,10 +894,13 @@
                     <a href="#caracteristicas" class="btn btn-secondary">
                         Conocer funcionalidades
                     </a>
+
                 </div>
+
             </div>
 
             <div class="hero-visual">
+
                 <div class="server-illustration">
 
                     <div class="server-top">
@@ -873,24 +911,24 @@
                     <div class="server-item">
                         <div class="server-icon">☁️</div>
                         <div>
-                            <strong>Cuentas Render</strong>
-                            <small>Gestión de múltiples cuentas</small>
+                            <strong>Render</strong>
+                            <small>Servicios y Environment Groups</small>
                         </div>
                     </div>
 
                     <div class="server-item">
-                        <div class="server-icon">📦</div>
+                        <div class="server-icon">▲</div>
                         <div>
-                            <strong>Backups cifrados</strong>
-                            <small>Respaldo de configuraciones</small>
+                            <strong>Vercel</strong>
+                            <small>Proyectos y variables de entorno</small>
                         </div>
                     </div>
 
                     <div class="server-item">
                         <div class="server-icon">🔄</div>
                         <div>
-                            <strong>Restauración</strong>
-                            <small>Recuperación de archivos</small>
+                            <strong>Backups y restauración</strong>
+                            <small>Archivos cifrados y recuperación local</small>
                         </div>
                     </div>
 
@@ -899,6 +937,29 @@
                     </div>
 
                 </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROVEEDORES -->
+
+    <section class="providers">
+        <div class="container providers-content">
+
+            <span class="providers-label">
+                Proveedores compatibles:
+            </span>
+
+            <div class="provider-pill">
+                ☁️ Render
+                <span>●</span>
+            </div>
+
+            <div class="provider-pill">
+                ▲ Vercel
+                <span>●</span>
             </div>
 
         </div>
@@ -912,10 +973,15 @@
 
             <div class="section-header">
                 <span class="section-tag">Funcionalidades</span>
-                <h2>Todo lo necesario para proteger tus configuraciones</h2>
+
+                <h2>
+                    Todo lo necesario para proteger
+                    tus configuraciones
+                </h2>
+
                 <p>
                     Una herramienta práctica para mantener respaldada
-                    la información importante de tus servicios Render.
+                    la información de tus proyectos y servicios.
                 </p>
             </div>
 
@@ -923,65 +989,66 @@
 
                 <article class="feature-card">
                     <div class="feature-icon">☁️</div>
-                    <h3>Múltiples cuentas Render</h3>
+                    <h3>Integración con Render</h3>
                     <p>
-                        Agregá varias cuentas mediante sus API Keys
-                        y administrá sus respaldos desde una misma
-                        aplicación.
+                        Respaldá servicios, variables de entorno,
+                        Environment Groups y Secret Files disponibles
+                        mediante la API.
                     </p>
                 </article>
 
                 <article class="feature-card">
-                    <div class="feature-icon">📋</div>
-                    <h3>Variables de entorno</h3>
+                    <div class="feature-icon">▲</div>
+                    <h3>Integración con Vercel</h3>
                     <p>
-                        Respalda las variables de entorno de los
-                        servicios y Environment Groups de tus cuentas.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">📁</div>
-                    <h3>Secret Files</h3>
-                    <p>
-                        Incluye los archivos secretos de servicios
-                        y Environment Groups, conservando sus
-                        nombres y contenidos.
+                        Consultá proyectos y variables de entorno.
+                        Incluye recuperación de variables compartidas
+                        cuando los permisos lo permiten.
                     </p>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon">🔐</div>
-                    <h3>Cifrado avanzado</h3>
+                    <h3>Backups cifrados</h3>
                     <p>
-                        Cada respaldo se protege mediante
-                        AES-256-GCM y una clave derivada con scrypt.
+                        Generá archivos .sbmbackup protegidos
+                        mediante AES-256-GCM y derivación de claves
+                        con scrypt.
                     </p>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon">🔄</div>
-                    <h3>Restauración de backups</h3>
+                    <h3>Restauración local</h3>
                     <p>
-                        Recuperá los datos de un respaldo cifrado
-                        y generá los archivos correspondientes
-                        en una carpeta de destino.
+                        Recuperá los archivos de configuración
+                        a partir de un backup y su contraseña.
                     </p>
                 </article>
 
                 <article class="feature-card">
-                    <div class="feature-icon">💻</div>
-                    <h3>Aplicación de escritorio</h3>
+                    <div class="feature-icon">👥</div>
+                    <h3>Múltiples cuentas</h3>
                     <p>
-                        Interfaz sencilla para Windows, sin necesidad
-                        de utilizar comandos manualmente para las
-                        operaciones habituales.
+                        Administrá diferentes cuentas y proveedores
+                        desde una misma interfaz.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Aplicación portable</h3>
+                    <p>
+                        Ejecutá el programa directamente desde
+                        su archivo .exe. No necesitás instalar
+                        Python ni utilizar instaladores.
                     </p>
                 </article>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- COMO FUNCIONA -->
@@ -992,7 +1059,9 @@
 
             <div class="section-header">
                 <span class="section-tag">Fácil de utilizar</span>
+
                 <h2>¿Cómo funciona?</h2>
+
                 <p>
                     Realizá tus respaldos en pocos pasos,
                     sin complicaciones.
@@ -1002,44 +1071,45 @@
             <div class="steps-grid">
 
                 <article class="step">
-                    <div class="step-number">01</div>
-                    <h3>Conectá tu cuenta</h3>
+                    <div class="step-number">1</div>
+                    <h3>Configurá tus cuentas</h3>
                     <p>
-                        Ingresá un nombre y la API Key de tu cuenta
-                        Render. Podés agregar varias cuentas.
+                        Seleccioná Render o Vercel y agregá
+                        las credenciales de acceso necesarias.
                     </p>
                 </article>
 
                 <article class="step">
-                    <div class="step-number">02</div>
-                    <h3>Creá el respaldo</h3>
+                    <div class="step-number">2</div>
+                    <h3>Creá un backup</h3>
                     <p>
-                        Elegí una carpeta de destino y una contraseña
-                        para proteger el backup.
+                        Seleccioná Crear backups y elegí
+                        una contraseña segura.
                     </p>
                 </article>
 
                 <article class="step">
-                    <div class="step-number">03</div>
-                    <h3>Guardá tu backup</h3>
+                    <div class="step-number">3</div>
+                    <h3>Guardá el archivo</h3>
                     <p>
-                        La aplicación genera archivos .hcbackup
-                        cifrados para conservarlos de forma segura.
+                        Conservá el archivo .sbmbackup
+                        en una ubicación segura.
                     </p>
                 </article>
 
                 <article class="step">
-                    <div class="step-number">04</div>
-                    <h3>Restaurá cuando quieras</h3>
+                    <div class="step-number">4</div>
+                    <h3>Restaurá cuando necesites</h3>
                     <p>
-                        Seleccioná un backup, ingresá su contraseña
-                        y recuperá los archivos.
+                        Seleccioná el backup, ingresá
+                        la contraseña y recuperá los archivos.
                     </p>
                 </article>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- SEGURIDAD -->
@@ -1049,60 +1119,76 @@
         <div class="container security-content">
 
             <div>
-                <span class="section-tag">Privacidad y protección</span>
 
-                <h2>La seguridad de tus datos es una prioridad.</h2>
+                <span class="section-tag">
+                    Privacidad y protección
+                </span>
+
+                <h2>
+                    La seguridad de tus datos
+                    es una prioridad.
+                </h2>
 
                 <p>
-                    Los respaldos contienen información sensible.
-                    Por eso, Server Backup Manager utiliza un sistema
-                    de cifrado para proteger su contenido.
+                    Los respaldos pueden contener información
+                    sensible. Por eso, Server Backup Manager
+                    utiliza cifrado para proteger los archivos
+                    generados y requiere una contraseña para
+                    su restauración.
                 </p>
 
-                <p>
-                    Las API Keys permanecen en memoria durante
-                    la sesión y no se guardan en archivos de
-                    configuración de la aplicación.
-                </p>
             </div>
 
             <div class="security-list">
 
                 <div class="security-item">
-                    <span class="check">✓</span>
+                    <span>🔐</span>
                     <div>
-                        <strong>AES-256-GCM</strong>
-                        <small>Cifrado autenticado de los respaldos.</small>
+                        <strong>Cifrado AES-256-GCM</strong>
+                        <small>
+                            Protección de la información almacenada
+                            en los archivos de backup.
+                        </small>
                     </div>
                 </div>
 
                 <div class="security-item">
-                    <span class="check">✓</span>
+                    <span>🔑</span>
                     <div>
-                        <strong>Derivación de claves con scrypt</strong>
-                        <small>Protección mediante una contraseña elegida por el usuario.</small>
+                        <strong>Contraseña de respaldo</strong>
+                        <small>
+                            La contraseña es necesaria para
+                            recuperar el contenido.
+                        </small>
                     </div>
                 </div>
 
                 <div class="security-item">
-                    <span class="check">✓</span>
+                    <span>🛡️</span>
                     <div>
-                        <strong>Credenciales temporales</strong>
-                        <small>Las API Keys no se persisten en la aplicación.</small>
+                        <strong>Acceso mediante API</strong>
+                        <small>
+                            Utilización de credenciales de los
+                            proveedores para consultar los recursos.
+                        </small>
                     </div>
                 </div>
 
                 <div class="security-item">
-                    <span class="check">✓</span>
+                    <span>📁</span>
                     <div>
-                        <strong>Almacenamiento local</strong>
-                        <small>Los backups se guardan en la ubicación elegida por el usuario.</small>
+                        <strong>Restauración local</strong>
+                        <small>
+                            Los archivos recuperados quedan
+                            bajo el control del usuario.
+                        </small>
                     </div>
                 </div>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- DESCARGA -->
@@ -1115,18 +1201,23 @@
 
                 <div class="download-icon">📦</div>
 
-                <span class="section-tag">Disponible para Windows</span>
+                <span class="section-tag">
+                    Disponible para Windows
+                </span>
 
-                <h2>Descargá Server Backup Manager</h2>
+                <h2>
+                    Descargá Server Backup Manager
+                </h2>
 
                 <p>
                     Comenzá a proteger las configuraciones
-                    de tus cuentas Render.
+                    de tus cuentas Render y Vercel.
                 </p>
 
                 <div class="download-meta">
+
                     <div class="meta-item">
-                        Versión: <strong>1.1.0</strong>
+                        Versión: <strong>1.2.0</strong>
                     </div>
 
                     <div class="meta-item">
@@ -1134,41 +1225,52 @@
                     </div>
 
                     <div class="meta-item">
-                        Formato: <strong>ZIP</strong>
+                        Formato: <strong>ZIP portable</strong>
                     </div>
+
+                    <div class="meta-item">
+                        Python: <strong>No requerido</strong>
+                    </div>
+
                 </div>
 
-                <!-- REEMPLAZAR POR EL ENLACE REAL DE GITHUB RELEASES -->
-
                 <a
-                    href="https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest/download/Server-Backup-Manager-1.1.0-Windows.zip"
+                    href="https://www.mediafire.com/file/1uzd5e0pxd32pjm/Server_Backup_Manager_v1.2.0.zip/file"
                     class="btn btn-primary"
                     id="downloadButton"
                     target="_blank"
                     rel="noopener noreferrer">
 
-                    ⬇ Descargar para Windows
+                    ⬇ Descargar versión 1.2.0
+
                 </a>
 
                 <span class="download-note">
-                    Descarga gratuita. No requiere suscripción.
+                    Descarga gratuita. No requiere instalación.
                 </span>
 
                 <div class="requirements">
+
                     <h3>📌 Requisitos y primeros pasos</h3>
 
                     <ul>
                         <li>Windows 10 u 11.</li>
-                        <li>Python 3.10 o superior, instalado desde python.org y agregado al PATH.</li>
-                        <li>Conexión a Internet para consultar la API de Render.</li>
-                        <li>Ejecutar INSTALAR.bat una sola vez.</li>
-                        <li>Luego ejecutar INICIAR.bat para abrir el programa.</li>
+                        <li>Conexión a Internet.</li>
+                        <li>Una API Key de Render o un Access Token de Vercel.</li>
+                        <li>Extraer el contenido del ZIP.</li>
+                        <li>Ejecutar Server_Backup_Manager.exe.</li>
                     </ul>
+
+                    <p style="margin-top:12px;color:var(--green);font-size:13px;">
+                        ✓ No necesitás instalar Python ni dependencias adicionales.
+                    </p>
+
                 </div>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- HISTORIAL -->
@@ -1178,26 +1280,58 @@
         <div class="container">
 
             <div class="section-header">
-                <span class="section-tag">Evolución del software</span>
+
+                <span class="section-tag">
+                    Evolución del software
+                </span>
+
                 <h2>Registro de actualizaciones</h2>
+
                 <p>
                     Seguimos trabajando para mejorar la herramienta.
                     Acá vas a encontrar las novedades de cada versión.
                 </p>
+
             </div>
 
             <div class="timeline">
+
+                <!-- VERSION 1.2.0 -->
+
+                <article class="release current">
+
+                    <span class="release-date">
+                        Noviembre 2026
+                    </span>
+
+                    <h3>
+                        Versión 1.2.0
+                        <span class="version-badge">Actual</span>
+                    </h3>
+
+                    <ul>
+                        <li>Incorporación de Vercel como segundo proveedor compatible.</li>
+                        <li>Respaldo de variables de entorno de proyectos de Vercel.</li>
+                        <li>Consulta de variables compartidas de equipos cuando los permisos lo permiten.</li>
+                        <li>Identificación de variables Secret cuyos valores no pueden recuperarse.</li>
+                        <li>Mejoras en la recuperación y conservación de metadatos de variables.</li>
+                        <li>Incorporación de instructivos para obtener las credenciales de cada proveedor.</li>
+                        <li>Mejoras visuales en los botones y la interfaz.</li>
+                        <li>Distribución portable mediante ejecutable .exe.</li>
+                        <li>Actualización de la documentación y guía rápida.</li>
+                    </ul>
+
+                </article>
 
                 <!-- VERSION 1.1.0 -->
 
                 <article class="release">
 
-                    <span class="release-date">Noviembre 2026</span>
+                    <span class="release-date">
+                        Versión anterior
+                    </span>
 
-                    <h3>
-                        Versión 1.1.0
-                        <span class="version-badge">Actual</span>
-                    </h3>
+                    <h3>Versión 1.1.0</h3>
 
                     <ul>
                         <li>Incorporación de respaldo de Secret Files de servicios.</li>
@@ -1214,7 +1348,9 @@
 
                 <article class="release">
 
-                    <span class="release-date">Versión anterior</span>
+                    <span class="release-date">
+                        Versión anterior
+                    </span>
 
                     <h3>Versión 1.0.1</h3>
 
@@ -1231,7 +1367,9 @@
 
                 <article class="release">
 
-                    <span class="release-date">Versión inicial</span>
+                    <span class="release-date">
+                        Versión inicial
+                    </span>
 
                     <h3>Versión 1.0.0</h3>
 
@@ -1248,17 +1386,21 @@
                 </article>
 
                 <div class="future">
+
                     <h3>🚀 Próximamente</h3>
+
                     <p>
-                        Nuevas funcionalidades, mejoras de usabilidad
+                        Nuevos proveedores, mejoras de usabilidad
                         y ampliación de las capacidades de respaldo.
                         El historial se actualizará con cada nueva versión.
                     </p>
+
                 </div>
 
             </div>
 
         </div>
+
     </section>
 
     <!-- LIMITACIONES -->
@@ -1269,17 +1411,34 @@
 
             <div class="limitations-box">
 
-                <h3>⚠️ Alcance actual del respaldo</h3>
+                <h3>⚠️ Alcance y limitaciones actuales</h3>
 
                 <p>
-                    Actualmente, Server Backup Manager permite respaldar
-                    variables de entorno y Secret Files de servicios y
-                    Environment Groups de Render. No incluye bases de
-                    datos, discos persistentes, DNS, dominios ni
-                    configuraciones de despliegue. La restauración
-                    genera archivos locales para facilitar la recuperación
-                    manual de la información; no modifica automáticamente
-                    la configuración de los servicios en Render.
+                    <strong>Render:</strong>
+                    permite consultar servicios, variables de entorno,
+                    Environment Groups y Secret Files disponibles
+                    mediante la API.
+                    <br><br>
+
+                    <strong>Vercel:</strong>
+                    permite consultar proyectos y variables de entorno.
+                    También se consultan variables compartidas cuando
+                    se proporciona el Team ID y los permisos lo permiten.
+                    Algunas variables de tipo Secret no pueden recuperarse
+                    mediante la API; en esos casos se conservan sus
+                    metadatos y se informa que el valor no está disponible.
+                    <br><br>
+
+                    <strong>Importante:</strong>
+                    la restauración genera archivos locales para facilitar
+                    la recuperación manual de la información. No modifica
+                    automáticamente la configuración de los servicios
+                    en las plataformas.
+                    <br><br>
+
+                    No incluye bases de datos, discos persistentes,
+                    deployments, dominios, DNS ni una réplica completa
+                    de la configuración de cada plataforma.
                 </p>
 
             </div>
@@ -1293,9 +1452,11 @@
 <!-- FOOTER -->
 
 <footer>
+
     <div class="container footer-content">
 
         <div>
+
             <div class="footer-brand">
                 Server <span>Backup Manager</span>
             </div>
@@ -1303,22 +1464,30 @@
             <p>
                 Desarrollado por Lalita635
             </p>
+
         </div>
 
         <div class="footer-links">
 
-            <!-- REEMPLAZAR POR LOS ENLACES REALES -->
-
-            <a href="https://github.com/TU_USUARIO/TU_REPOSITORIO"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
+            <a
+                href="https://mlperalta.dev.ar/"
+                target="_blank"
+                rel="noopener noreferrer">
+                🌐 Portfolio
             </a>
 
-            <a href="https://github.com/TU_USUARIO/TU_REPOSITORIO/issues"
-               target="_blank"
-               rel="noopener noreferrer">
-                Reportar un error
+            <a
+                href="https://lalita.dev.ar/"
+                target="_blank"
+                rel="noopener noreferrer">
+                👥 Comunidad
+            </a>
+
+            <a
+                href="https://mlperalta.dev.ar/colabora/"
+                target="_blank"
+                rel="noopener noreferrer">
+                🤝 Colaboraciones
             </a>
 
             <a href="#actualizaciones">
@@ -1329,38 +1498,60 @@
 
         <p>
             © <span id="currentYear"></span>
-            Server Backup Manager. Todos los derechos reservados.
+            Server Backup Manager.
+            Todos los derechos reservados.
         </p>
 
     </div>
+
 </footer>
 
 <script>
+
     // Menú responsive
 
     const menuToggle = document.getElementById("menuToggle");
     const navigation = document.getElementById("navigation");
 
     menuToggle.addEventListener("click", () => {
+
         navigation.classList.toggle("active");
 
-        menuToggle.textContent =
-            navigation.classList.contains("active") ? "✕" : "☰";
+        const isOpen = navigation.classList.contains("active");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
     });
 
-    // Cerrar menú al seleccionar una sección
+    // Cerrar menú al seleccionar una opción
 
-    document.querySelectorAll("#navigation a").forEach(link => {
+    navigation.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", () => {
+
             navigation.classList.remove("active");
+
             menuToggle.textContent = "☰";
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
         });
+
     });
 
     // Año automático
 
     document.getElementById("currentYear").textContent =
         new Date().getFullYear();
+
 </script>
 
 </body>
